@@ -1,0 +1,639 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=cwTeX+Kai&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+#tea-order-root {
+  --board-bg: #1E3A3A;
+  --cork: #B89968;
+  --note: #F7EFD9;
+  --chalk: #F2EBD9;
+  --chalk-dim: #b9b29c;
+  --amber: #E3A23D;
+  --coral: #D2705A;
+  --sage: #7FA08C;
+  --font-display: 'cwTeX Kai', 'Microsoft JhengHei', serif;
+  --font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  font-family: var(--font-body);
+  color: var(--chalk);
+}
+#tea-order-root * { box-sizing: border-box; }
+#tea-order-root .app { background: var(--board-bg) radial-gradient(circle at 15% -10%, rgba(255,255,255,0.06), transparent 55%); padding: clamp(20px,4vw,40px); border-radius: 18px; max-width: 1080px; margin: 0 auto; }
+
+#tea-order-root .board-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px dashed rgba(242,235,217,0.25); padding-bottom: 20px; margin-bottom: 28px; }
+#tea-order-root .title-group h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px,4vw,38px); margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+#tea-order-root .teapot-wrap { position: relative; display: inline-block; }
+#tea-order-root .steam { position: absolute; top: -4px; left: 40%; width: 4px; height: 10px; border-radius: 50%; background: rgba(242,235,217,.55); animation: tea-rise 2.4s ease-in infinite; }
+@keyframes tea-rise { 0% { transform: translate(-50%,0) scaleY(1); opacity: .6; } 100% { transform: translate(-50%,-22px) scaleY(1.8); opacity: 0; } }
+#tea-order-root .title-group p { margin: 6px 0 0; color: var(--chalk-dim); font-size: 14px; }
+#tea-order-root .title-group p.closed { color: var(--coral); font-weight: 700; }
+#tea-order-root .shop-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+#tea-order-root .shop-badge { background: rgba(227,162,61,.15); color: var(--amber); border: 1px solid rgba(227,162,61,.4); padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+#tea-order-root .organizer-tag { background: rgba(127,160,140,.15); color: var(--sage); border: 1px solid rgba(127,160,140,.4); padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+#tea-order-root .live-tag { background: rgba(227,162,61,.12); color: var(--amber); border: 1px solid rgba(227,162,61,.35); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; display:inline-flex; align-items:center; gap:5px; }
+#tea-order-root .live-dot { width:6px; height:6px; border-radius:50%; background: var(--amber); display:inline-block; animation: tea-pulse 1.6s ease-in-out infinite; }
+
+#tea-order-root .deadline-block { text-align: right; }
+#tea-order-root .deadline-label { font-size: 12px; color: var(--chalk-dim); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+#tea-order-root .countdown { font-weight: 700; font-size: 22px; color: var(--amber); }
+#tea-order-root .countdown.urgent { color: var(--coral); animation: tea-pulse 1.4s ease-in-out infinite; }
+@keyframes tea-pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+#tea-order-root .deadline-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; margin-top: 4px; }
+
+#tea-order-root input[type=text], #tea-order-root input[type=number], #tea-order-root input[type=password], #tea-order-root textarea, #tea-order-root select {
+  width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(242,235,217,.25);
+  background: rgba(255,255,255,.05); color: var(--chalk); font-family: var(--font-body); font-size: 15px; margin-bottom: 0;
+}
+#tea-order-root select { background: #2a4a4a; }
+#tea-order-root select option { background: #2a4a4a; color: var(--chalk); }
+#tea-order-root input:focus, #tea-order-root textarea:focus, #tea-order-root select:focus { outline: 2px solid var(--amber); outline-offset: 2px; }
+#tea-order-root input[type=datetime-local] { padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(242,235,217,.3); background: rgba(255,255,255,.05); color: var(--chalk); font-family: var(--font-body); font-size: 13px; }
+#tea-order-root .small-btn { background: var(--sage); color: #1E3A3A; border: none; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; cursor: pointer; font-weight: 700; font-family: var(--font-body); }
+#tea-order-root .link-btn { background: none; border: none; color: var(--chalk-dim); text-decoration: underline; cursor: pointer; font-size: 12px; font-family: var(--font-body); padding: 0; }
+#tea-order-root .link-btn.danger { color: var(--coral); }
+
+#tea-order-root .layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
+@media (max-width: 760px) {
+  #tea-order-root .layout { grid-template-columns: 1fr; }
+  #tea-order-root .board-header { flex-direction: column; align-items: flex-start; }
+  #tea-order-root .deadline-block { text-align: left; }
+  #tea-order-root .deadline-form { justify-content: flex-start; }
+}
+
+#tea-order-root .rounds-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 16px; }
+#tea-order-root .round-card { background: rgba(255,255,255,.04); border: 1px solid rgba(242,235,217,.15); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+#tea-order-root .round-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+#tea-order-root .round-status { font-size: 11px; color: var(--sage); border: 1px solid var(--sage); padding: 2px 9px; border-radius: 999px; flex-shrink: 0; }
+#tea-order-root .round-status.closed { color: var(--coral); border-color: var(--coral); }
+#tea-order-root .round-card-meta { font-size: 13px; color: var(--chalk-dim); }
+#tea-order-root .empty-rounds { color: var(--chalk-dim); font-size: 14px; padding: 10px 0 20px; }
+
+#tea-order-root .menu-panel { background: linear-gradient(180deg, rgba(255,255,255,0.025), transparent); border: 1px solid rgba(242,235,217,0.12); border-radius: 14px; padding: 22px 24px; }
+#tea-order-root .menu-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(242,235,217,0.08); gap: 12px; }
+#tea-order-root .menu-row .name { font-size: 15.5px; }
+#tea-order-root .menu-row .price { color: var(--chalk-dim); font-size: 13px; }
+#tea-order-root .add-btn { background: transparent; border: 1px solid var(--amber); color: var(--amber); padding: 6px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; font-family: var(--font-body); transition: .15s; flex-shrink: 0; }
+#tea-order-root .add-btn:hover:not(:disabled) { background: var(--amber); color: var(--board-bg); }
+#tea-order-root .add-btn:disabled { opacity: .3; cursor: not-allowed; }
+
+#tea-order-root .stepper { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+#tea-order-root .stepper button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--amber); background: transparent; color: var(--amber); font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .15s; line-height: 1; }
+#tea-order-root .stepper button:hover:not(:disabled) { background: var(--amber); color: var(--board-bg); }
+#tea-order-root .stepper .qty { min-width: 16px; text-align: center; font-weight: 700; font-size: 14px; }
+
+#tea-order-root .cart-section { margin-top: 22px; padding-top: 18px; border-top: 2px dashed rgba(242,235,217,.2); }
+#tea-order-root .cart-section h3 { font-family: var(--font-display); font-weight: 400; font-size: 16px; color: var(--amber); margin: 0 0 10px; }
+#tea-order-root .cart-line { padding: 10px 0; border-bottom: 1px dashed rgba(242,235,217,.12); }
+#tea-order-root .cart-line-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+#tea-order-root .cart-line .line-name { flex: 1; font-weight: 700; font-size: 14px; }
+#tea-order-root .cart-line-custom { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+#tea-order-root .cart-line-custom select { width: auto; min-width: 92px; padding: 6px 8px; font-size: 12.5px; }
+#tea-order-root .cart-line-custom .line-note { flex: 1; min-width: 130px; }
+#tea-order-root .cart-line-custom .line-note input { font-size: 12.5px; padding: 6px 10px; }
+#tea-order-root .cart-empty { color: var(--chalk-dim); font-size: 13px; padding: 10px 0; }
+#tea-order-root .remove-line-btn { background: none; border: none; color: var(--coral); cursor: pointer; font-size: 15px; flex-shrink: 0; }
+
+#tea-order-root .order-form { margin-top: 22px; padding-top: 18px; border-top: 2px dashed rgba(242,235,217,.25); }
+#tea-order-root .order-form label { display: block; font-size: 13px; color: var(--chalk-dim); margin-bottom: 6px; }
+#tea-order-root .order-form input { margin-bottom: 14px; }
+#tea-order-root .payment-toggle { display: flex; gap: 10px; margin-bottom: 14px; }
+#tea-order-root .pay-option { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid rgba(242,235,217,.25); background: rgba(255,255,255,.03); color: var(--chalk-dim); cursor: pointer; font-family: var(--font-body); font-size: 14px; transition: .15s; }
+#tea-order-root .pay-option.active { border-color: var(--amber); color: var(--amber); background: rgba(227,162,61,.12); font-weight: 700; }
+#tea-order-root .form-msg { font-size: 13px; color: var(--coral); margin: -6px 0 14px; min-height: 16px; }
+#tea-order-root .submit-btn { background: var(--amber); color: #1E3A3A; font-weight: 700; border: none; padding: 12px 22px; border-radius: 999px; font-size: 15px; cursor: pointer; font-family: var(--font-body); transition: .15s; }
+#tea-order-root .submit-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+#tea-order-root .submit-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+#tea-order-root .board-panel { display: flex; flex-direction: column; gap: 20px; }
+#tea-order-root .notes-wrap { background: var(--cork); background-image: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1px); background-size: 14px 14px; border-radius: 14px; padding: 20px; min-height: 140px; display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start; box-shadow: inset 0 0 30px rgba(0,0,0,.25); }
+#tea-order-root .empty-board { color: #5d4f33; font-size: 14px; padding: 16px; text-align: center; width: 100%; }
+#tea-order-root .note { background: var(--note); color: #3a3326; width: 160px; padding: 16px 12px 14px; border-radius: 3px; font-family: var(--font-display); font-size: 14px; box-shadow: 2px 5px 10px rgba(0,0,0,.3); position: relative; }
+#tea-order-root .note .tape { position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-4deg); width: 46px; height: 16px; opacity: .85; border-radius: 2px; }
+#tea-order-root .note .who { font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; gap: 6px; }
+#tea-order-root .note .who span { overflow-wrap: anywhere; }
+#tea-order-root .note .who button { background: none; border: none; color: #8a7a55; cursor: pointer; font-size: 13px; font-family: var(--font-body); flex-shrink: 0; }
+#tea-order-root .note ul { list-style: none; padding: 0; margin: 0; font-family: var(--font-body); font-size: 12.5px; line-height: 1.4; }
+#tea-order-root .note ul li { margin-bottom: 7px; }
+#tea-order-root .note .line-note-text { display: block; font-size: 11px; color: #6b5d3f; font-style: italic; margin-top: 1px; }
+#tea-order-root .note .pay-badge { margin-top: 5px; font-size: 11px; font-family: var(--font-body); color: #5d4f33; }
+#tea-order-root .note .note-total { margin-top: 4px; font-weight: 700; font-family: var(--font-body); }
+#tea-order-root .note-delete-prompt { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+#tea-order-root .note-delete-prompt input { font-size: 12px; padding: 5px 8px; }
+#tea-order-root .note-delete-prompt .btn-row { display: flex; gap: 6px; }
+#tea-order-root .note-delete-prompt button { font-size: 11px; padding: 4px 9px; border-radius: 6px; cursor: pointer; font-family: var(--font-body); }
+#tea-order-root .note-delete-prompt .confirm-btn { background: var(--coral); color: #fff; border: none; }
+#tea-order-root .note-delete-prompt .cancel-btn { background: none; border: 1px solid rgba(58,51,38,.35); color: #3a3326; }
+#tea-order-root .note-delete-error { color: #8a3b2a; font-size: 11px; }
+
+#tea-order-root .summary-card { background: rgba(255,255,255,.04); border: 1px solid rgba(242,235,217,.15); border-radius: 14px; padding: 20px; }
+#tea-order-root .summary-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 18px; color: var(--amber); margin: 0 0 12px; }
+#tea-order-root .summary-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; border-bottom: 1px dotted rgba(242,235,217,.15); gap: 10px; }
+#tea-order-root .summary-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 17px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(242,235,217,.25); color: var(--amber); }
+#tea-order-root .pay-summary { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(242,235,217,.18); }
+#tea-order-root .danger-zone { margin-top: 16px; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; align-items: center; }
+#tea-order-root .ghost-btn { background: none; border: 1px solid rgba(210,112,90,.5); color: var(--coral); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; cursor: pointer; font-family: var(--font-body); }
+#tea-order-root .ghost-btn:hover { background: rgba(210,112,90,.12); }
+
+#tea-order-root .pin-prompt { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+#tea-order-root .pin-prompt input { width: 130px; }
+#tea-order-root .pin-error { color: var(--coral); font-size: 12px; }
+
+#tea-order-root .round-setup-card { background: rgba(255,255,255,.04); border: 1px solid rgba(242,235,217,.18); border-radius: 14px; padding: 26px; }
+#tea-order-root .field-label { display: block; font-size: 13px; color: var(--chalk-dim); margin-bottom: 6px; }
+#tea-order-root .setup-item-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+#tea-order-root .setup-item-row .name-field { flex: 1; margin-bottom: 0; }
+#tea-order-root .setup-item-row .price-field { width: 96px; margin-bottom: 0; }
+#tea-order-root .remove-row-btn { background: none; border: none; color: var(--coral); cursor: pointer; font-size: 16px; flex-shrink: 0; }
+#tea-order-root .add-row-btn { background: none; border: 1px dashed var(--sage); color: var(--sage); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; margin: 4px 0 22px; font-family: var(--font-body); }
+#tea-order-root .setup-actions { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+#tea-order-root .warning-text { color: var(--coral); font-size: 13px; margin: 4px 0 14px; }
+#tea-order-root .pin-hint { font-size: 12px; color: var(--chalk-dim); margin: -2px 0 18px; }
+#tea-order-root .custom-hint { font-size: 12px; color: var(--chalk-dim); margin: -10px 0 18px; }
+
+#tea-order-root .loading { padding: 60px 20px; text-align: center; color: var(--chalk-dim); }
+#tea-order-root .fatal-error { padding: 30px; text-align: center; color: var(--coral); background: rgba(210,112,90,.1); border: 1px solid var(--coral); border-radius: 12px; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { #tea-order-root .steam, #tea-order-root .countdown.urgent, #tea-order-root .live-dot { animation: none; } }
+</style>
+
+<div id="tea-order-root">
+  <div class="app" id="tea-app"><div class="loading">公告板讀取中…</div></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+(function(){
+  const firebaseConfig = {
+    apiKey: "AIzaSyAqL4Kxy4DatT5N8QvyeGJNEUl7ku8TeVU",
+    authDomain: "tea-order-b0c57.firebaseapp.com",
+    databaseURL: "https://tea-order-b0c57-default-rtdb.firebaseio.com",
+    projectId: "tea-order-b0c57",
+    storageBucket: "tea-order-b0c57.firebasestorage.app",
+    messagingSenderId: "1069244406102",
+    appId: "1:1069244406102:web:6f40fbec817cd823035ef7"
+  };
+
+  const ROT = [-3, 2, -1.5, 3, -2, 1, -3.5, 2.5];
+  const TAPE = ['var(--amber)', 'var(--coral)', 'var(--sage)'];
+  const SUGAR_OPTIONS = ['全糖', '半糖', '三分糖', '一分糖', '無糖'];
+  const ICE_OPTIONS = ['正常冰', '少冰', '微冰', '去冰'];
+
+  let rounds = [];
+  let orders = [];
+  let mode = 'list'; // 'list' | 'create' | 'editRound' | 'detail'
+  let currentRoundId = null;
+  let draftLines = [];
+  let nameVal = '';
+  let paymentVal = '';
+  let editingDeadline = false;
+  let formState = null;
+  let pinPromptFor = null; // { action: 'clear'|'editRound'|'closeRound', roundId }
+  let pinError = '';
+  let deletePromptFor = null; // order id
+  let deleteNameError = '';
+  let countdownTimer = null;
+  let db = null;
+
+  const app = document.getElementById('tea-app');
+
+  function escapeHtml(str) { return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function uniqueId() { return Date.now() + Math.random().toString(36).slice(2, 7); }
+  function currentRound() { return rounds.find(r => r.id === currentRoundId) || null; }
+  function findItem(r, id) { return r ? r.items.find(i => i.id === id) : null; }
+  function calcDraftTotal() { const r = currentRound(); return draftLines.reduce((sum, l) => { const it = findItem(r, l.itemId); return sum + (it ? it.price * l.qty : 0); }, 0); }
+  function isClosed() { const r = currentRound(); return !!(r && r.deadline && new Date(r.deadline).getTime() < Date.now()); }
+  function formatRemaining() {
+    const r = currentRound();
+    if (!r || !r.deadline) return null;
+    const diff = new Date(r.deadline).getTime() - Date.now();
+    if (diff <= 0) return { text: '已截止', urgent: true };
+    const sec = Math.floor(diff / 1000);
+    const d = Math.floor(sec / 86400);
+    const h = Math.floor((sec % 86400) / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    const urgent = diff < 30 * 60 * 1000;
+    let text;
+    if (d > 0) text = `${d} 天 ${h} 時`;
+    else if (h > 0) text = `${h} 時 ${m} 分`;
+    else text = `${m} 分 ${s} 秒`;
+    return { text, urgent };
+  }
+  function toLocalDatetimeValue(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  function optionsHtml(list, selected) { return list.map(opt => `<option value="${opt}" ${opt === selected ? 'selected' : ''}>${opt}</option>`).join(''); }
+  function newFormState(base) {
+    if (base) return { shopName: base.shopName, organizerName: base.organizerName || '', items: base.items.map(it => ({ name: it.name, price: it.price })), deadline: base.deadline, pin: base.pin };
+    return { shopName: '', organizerName: '', items: [{ name: '', price: '' }], deadline: null, pin: '' };
+  }
+
+  // ---- firebase write helpers (fire and forget; local state is updated optimistically, realtime listener keeps everyone in sync) ----
+  function pushRound(round) { if (db) db.ref('rounds/' + round.id).set(round).catch(e => console.error('save round failed', e)); }
+  function removeRoundRemote(id) { if (db) db.ref('rounds/' + id).remove().catch(e => console.error('remove round failed', e)); }
+  function pushOrder(order) { if (db) db.ref('orders/' + order.id).set(order).catch(e => console.error('save order failed', e)); }
+  function removeOrderRemote(id) { if (db) db.ref('orders/' + id).remove().catch(e => console.error('remove order failed', e)); }
+
+  // ---- navigation ----
+  window.goToList = function() { mode = 'list'; currentRoundId = null; draftLines = []; nameVal = ''; paymentVal = ''; render(); };
+  window.openRound = function(id) { currentRoundId = id; mode = 'detail'; draftLines = []; nameVal = ''; paymentVal = ''; render(); };
+  window.startCreateRound = function() { formState = newFormState(null); mode = 'create'; render(); };
+  window.cancelRoundForm = function() { mode = (mode === 'editRound') ? 'detail' : 'list'; formState = null; render(); };
+
+  // ---- round setup save ----
+  window.addItemRow = function() { formState.items.push({ name: '', price: '' }); render(); };
+  window.removeItemRow = function(idx) { formState.items.splice(idx, 1); if (formState.items.length === 0) formState.items.push({ name: '', price: '' }); render(); };
+  window.updateItemName = function(idx, val) { formState.items[idx].name = val; };
+  window.updateItemPrice = function(idx, val) { formState.items[idx].price = val; };
+  window.updateShopName = function(val) { formState.shopName = val; };
+  window.updateOrganizerName = function(val) { formState.organizerName = val; };
+  window.updatePinField = function(val) { formState.pin = val; };
+
+  window.saveRound = function() {
+    const errEl = document.getElementById('round-form-msg');
+    const shopName = (formState.shopName || '').trim();
+    const organizerName = (formState.organizerName || '').trim();
+    const validItems = formState.items.map(it => ({ name: (it.name || '').trim(), price: parseFloat(it.price) })).filter(it => it.name && !isNaN(it.price) && it.price >= 0);
+    const pin = (formState.pin || '').trim();
+    if (!shopName) { errEl.textContent = '請填上店家名稱'; return; }
+    if (!organizerName) { errEl.textContent = '請填上團主名字'; return; }
+    if (validItems.length === 0) { errEl.textContent = '至少新增一個有效的品項（名稱＋價格）'; return; }
+    if (!pin) { errEl.textContent = '請設定管理密碼，之後清空訂單或調整這團會用到'; return; }
+    errEl.textContent = '';
+    const deadlineInput = document.getElementById('round-deadline-input');
+    const deadlineVal = deadlineInput && deadlineInput.value ? new Date(deadlineInput.value).toISOString() : null;
+    const items = validItems.map((it, i) => ({ id: 'item_' + i + '_' + Date.now().toString(36), name: it.name, price: it.price }));
+    if (mode === 'editRound') {
+      const idx = rounds.findIndex(r => r.id === currentRoundId);
+      let updated = null;
+      if (idx >= 0) { updated = { ...rounds[idx], shopName, organizerName, items, deadline: deadlineVal, pin }; rounds[idx] = updated; }
+      const toRemove = orders.filter(o => o.roundId === currentRoundId);
+      orders = orders.filter(o => o.roundId !== currentRoundId);
+      if (updated) pushRound(updated);
+      toRemove.forEach(o => removeOrderRemote(o.id));
+      mode = 'detail';
+    } else {
+      const newRound = { id: 'round_' + uniqueId(), shopName, organizerName, items, deadline: deadlineVal, pin, createdAt: Date.now() };
+      rounds.push(newRound);
+      pushRound(newRound);
+      currentRoundId = newRound.id;
+      mode = 'detail';
+    }
+    draftLines = []; formState = null;
+    render();
+  };
+
+  // ---- pin gate (per round) ----
+  window.requestPin = function(action, roundId) { pinPromptFor = { action, roundId }; pinError = ''; render(); };
+  window.cancelPin = function() { pinPromptFor = null; pinError = ''; render(); };
+  window.confirmPin = function() {
+    const input = document.getElementById('pin-input');
+    const val = input ? input.value : '';
+    if (!pinPromptFor) return;
+    const { action, roundId } = pinPromptFor;
+    const r = rounds.find(rr => rr.id === roundId);
+    if (!r || val !== r.pin) { pinError = '暗號錯誤，再試一次'; render(); return; }
+    pinPromptFor = null; pinError = '';
+    if (action === 'clear') {
+      const toRemove = orders.filter(o => o.roundId === roundId);
+      orders = orders.filter(o => o.roundId !== roundId);
+      toRemove.forEach(o => removeOrderRemote(o.id));
+      render();
+    } else if (action === 'editRound') {
+      formState = newFormState(r);
+      currentRoundId = roundId;
+      mode = 'editRound';
+      render();
+    } else if (action === 'closeRound') {
+      rounds = rounds.filter(rr => rr.id !== roundId);
+      const toRemove = orders.filter(o => o.roundId === roundId);
+      orders = orders.filter(o => o.roundId !== roundId);
+      removeRoundRemote(roundId);
+      toRemove.forEach(o => removeOrderRemote(o.id));
+      mode = 'list'; currentRoundId = null;
+      render();
+    }
+  };
+
+  // ---- draft cart ----
+  window.addDraftLine = function(itemId) { if (isClosed()) return; draftLines.push({ lineId: uniqueId(), itemId, qty: 1, sugar: SUGAR_OPTIONS[0], ice: ICE_OPTIONS[0], note: '' }); render(); };
+  window.removeDraftLine = function(lineId) { draftLines = draftLines.filter(l => l.lineId !== lineId); render(); };
+  window.setDraftQty = function(lineId, delta) { const l = draftLines.find(x => x.lineId === lineId); if (!l) return; l.qty = Math.max(1, Math.min(20, l.qty + delta)); render(); };
+  window.updateDraftNote = function(lineId, val) { const l = draftLines.find(x => x.lineId === lineId); if (l) l.note = val; };
+  window.updateDraftSugar = function(lineId, val) { const l = draftLines.find(x => x.lineId === lineId); if (l) l.sugar = val; };
+  window.updateDraftIce = function(lineId, val) { const l = draftLines.find(x => x.lineId === lineId); if (l) l.ice = val; };
+  window.handleNameInput = function(v) { nameVal = v; };
+  window.setPayment = function(v) { paymentVal = v; render(); };
+
+  window.submitOrder = function() {
+    const msgEl = document.getElementById('form-msg');
+    const name = (document.getElementById('name-input').value || '').trim();
+    if (!name) { msgEl.textContent = '請先填上你的名字'; return; }
+    if (draftLines.length === 0) { msgEl.textContent = '選幾項想喝的吧'; return; }
+    if (!paymentVal) { msgEl.textContent = '請選擇付款方式（LINE Pay 或付現）'; return; }
+    if (isClosed()) { msgEl.textContent = '已經截止收單了，請聯絡發起人'; return; }
+    msgEl.textContent = '';
+    const r = currentRound();
+    const lines = draftLines.map(l => { const it = findItem(r, l.itemId); return { name: it.name, qty: l.qty, sugar: l.sugar, ice: l.ice, note: l.note.trim(), price: it.price }; });
+    const total = lines.reduce((s, l) => s + l.price * l.qty, 0);
+    const order = { id: uniqueId(), roundId: r.id, name, paymentMethod: paymentVal, lines, total, ts: Date.now() };
+    orders.push(order);
+    pushOrder(order);
+    draftLines = []; nameVal = ''; paymentVal = '';
+    render();
+  };
+
+  // ---- delete own order (name must match) ----
+  window.requestDeleteOrder = function(orderId) { deletePromptFor = orderId; deleteNameError = ''; render(); };
+  window.cancelDeleteOrder = function() { deletePromptFor = null; deleteNameError = ''; render(); };
+  window.confirmDeleteOrder = function() {
+    const input = document.getElementById('delete-name-input');
+    const val = (input ? input.value : '').trim().toLowerCase();
+    const order = orders.find(o => o.id === deletePromptFor);
+    if (!order) { deletePromptFor = null; render(); return; }
+    if (val !== order.name.trim().toLowerCase()) { deleteNameError = '名字不符，無法刪除這筆訂單'; render(); return; }
+    orders = orders.filter(o => o.id !== deletePromptFor);
+    removeOrderRemote(deletePromptFor);
+    deletePromptFor = null; deleteNameError = '';
+    render();
+  };
+
+  // ---- quick deadline edit (no pin) ----
+  window.toggleDeadlineForm = function() { editingDeadline = !editingDeadline; render(); };
+  window.saveDeadline = function() {
+    const input = document.getElementById('deadline-input');
+    if (!input || !input.value) return;
+    const r = currentRound();
+    if (!r) return;
+    r.deadline = new Date(input.value).toISOString();
+    editingDeadline = false;
+    if (db) db.ref('rounds/' + r.id).update({ deadline: r.deadline }).catch(e => console.error(e));
+    render();
+  };
+
+  // ---- render pieces ----
+  function renderPinPrompt() {
+    return `<div class="pin-prompt">
+      <input type="password" id="pin-input" placeholder="管理密碼" />
+      <button class="small-btn" onclick="confirmPin()">確認</button>
+      <button class="link-btn" onclick="cancelPin()">取消</button>
+      ${pinError ? `<span class="pin-error">${escapeHtml(pinError)}</span>` : ''}
+    </div>`;
+  }
+
+  function renderHeaderMinimal(subtitle) {
+    return `<header class="board-header" style="border-bottom:none;margin-bottom:10px;">
+      <div class="title-group">
+        <h1><span class="teapot-wrap">🫖<span class="steam" style="animation-delay:0s;"></span><span class="steam" style="left:62%;animation-delay:.8s;"></span></span>茶水間公告板</h1>
+        <p>${subtitle}</p>
+      </div>
+    </header>`;
+  }
+
+  function renderLiveTag() { return `<span class="live-tag"><span class="live-dot"></span>即時同步</span>`; }
+
+  function renderRoundsList() {
+    if (rounds.length === 0) {
+      return `<div class="empty-rounds">目前還沒有開團，點下面按鈕開始第一團下午茶吧！</div><button class="submit-btn" onclick="startCreateRound()">🏮 開新團</button>`;
+    }
+    const cards = rounds.map(r => {
+      const count = orders.filter(o => o.roundId === r.id).length;
+      const closed = !!(r.deadline && new Date(r.deadline).getTime() < Date.now());
+      const statusHtml = `<span class="round-status ${closed ? 'closed' : ''}">${closed ? '已截止' : '收單中'}</span>`;
+      return `<div class="round-card">
+        <div class="round-card-top"><span class="shop-badge">${escapeHtml(r.shopName)}</span>${statusHtml}</div>
+        <div class="round-card-meta">團主：${escapeHtml(r.organizerName || '—')} · ${r.items.length} 項品項 · ${count} 人跟單</div>
+        <button class="small-btn" onclick="openRound('${r.id}')">點餐去 →</button>
+      </div>`;
+    }).join('');
+    return `<div class="rounds-grid">${cards}</div><button class="add-row-btn" onclick="startCreateRound()" style="margin-top:18px;">+ 開新團</button>`;
+  }
+
+  function renderMenu(r) {
+    return r.items.map(it => `<div class="menu-row">
+      <div><div class="name">${escapeHtml(it.name)}</div><div class="price">$${it.price}</div></div>
+      <button class="add-btn" onclick="addDraftLine('${it.id}')" ${isClosed() ? 'disabled' : ''}>+ 加入</button>
+    </div>`).join('');
+  }
+
+  function renderCart(r) {
+    if (draftLines.length === 0) return '<div class="cart-empty">尚未加入任何項目，從上面選你想喝的吧</div>';
+    return draftLines.map(l => {
+      const it = findItem(r, l.itemId);
+      return `<div class="cart-line">
+        <div class="cart-line-top">
+          <span class="line-name">${escapeHtml(it.name)}</span>
+          <div class="stepper">
+            <button onclick="setDraftQty('${l.lineId}',-1)" aria-label="減少數量">−</button>
+            <span class="qty">${l.qty}</span>
+            <button onclick="setDraftQty('${l.lineId}',1)" aria-label="增加數量">+</button>
+          </div>
+          <button class="remove-line-btn" onclick="removeDraftLine('${l.lineId}')" aria-label="移除這項">✕</button>
+        </div>
+        <div class="cart-line-custom">
+          <select onchange="updateDraftSugar('${l.lineId}',this.value)" aria-label="甜度">${optionsHtml(SUGAR_OPTIONS, l.sugar)}</select>
+          <select onchange="updateDraftIce('${l.lineId}',this.value)" aria-label="冰量">${optionsHtml(ICE_OPTIONS, l.ice)}</select>
+          <div class="line-note"><input type="text" placeholder="其他備註（選填，例如：加珍珠）" value="${escapeHtml(l.note)}" oninput="updateDraftNote('${l.lineId}',this.value)" /></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderNotes(list) {
+    if (list.length === 0) return '<div class="empty-board">還沒有人跟單，當第一個釘上去的人吧！</div>';
+    return list.map((o, i) => {
+      const linesHtml = o.lines.map(l => `<li>${escapeHtml(l.name)} ×${l.qty}<span class="line-note-text">${escapeHtml(l.sugar)}／${escapeHtml(l.ice)}</span>${l.note ? `<span class="line-note-text">「${escapeHtml(l.note)}」</span>` : ''}</li>`).join('');
+      const rot = ROT[i % ROT.length];
+      const tape = TAPE[i % TAPE.length];
+      const payLabel = o.paymentMethod === 'linepay' ? '💚 LINE Pay' : '💰 付現';
+      const deleteSection = deletePromptFor === o.id
+        ? `<div class="note-delete-prompt">
+            <input type="text" id="delete-name-input" placeholder="輸入你的名字確認" />
+            <div class="btn-row"><button class="confirm-btn" onclick="confirmDeleteOrder()">確認刪除</button><button class="cancel-btn" onclick="cancelDeleteOrder()">取消</button></div>
+            ${deleteNameError ? `<span class="note-delete-error">${escapeHtml(deleteNameError)}</span>` : ''}
+          </div>`
+        : '';
+      return `<div class="note" style="transform:rotate(${rot}deg)">
+        <div class="tape" style="background:${tape}"></div>
+        <div class="who"><span>${escapeHtml(o.name)}</span><button onclick="requestDeleteOrder('${o.id}')" aria-label="刪除${escapeHtml(o.name)}的訂單">✕</button></div>
+        <ul>${linesHtml}</ul>
+        <div class="pay-badge">${payLabel}</div>
+        <div class="note-total">$${o.total}</div>
+        ${deleteSection}
+      </div>`;
+    }).join('');
+  }
+
+  function renderSummary(r, list) {
+    const tally = {};
+    let grandTotal = 0;
+    const payCounts = { linepay: 0, cash: 0 };
+    list.forEach(o => {
+      o.lines.forEach(l => {
+        const key = `${l.name}（${l.sugar}／${l.ice}）`;
+        if (!tally[key]) tally[key] = { qty: 0, price: l.price };
+        tally[key].qty += l.qty;
+      });
+      grandTotal += o.total;
+      if (o.paymentMethod === 'linepay') payCounts.linepay++; else if (o.paymentMethod === 'cash') payCounts.cash++;
+    });
+    const rows = Object.entries(tally).map(([name, info]) => `<div class="summary-row"><span>${escapeHtml(name)} ×${info.qty}</span><span>$${info.price * info.qty}</span></div>`).join('') || '<div class="summary-row"><span>尚無資料</span><span>—</span></div>';
+    const dangerHtml = (pinPromptFor && pinPromptFor.action === 'clear' && pinPromptFor.roundId === r.id) ? renderPinPrompt() : `<button class="ghost-btn" onclick="requestPin('clear','${r.id}')">清空所有訂單</button>`;
+    return `<h3>統計總覽</h3>${rows}
+      <div class="summary-total"><span>合計（共 ${list.length} 人）</span><span>$${grandTotal}</span></div>
+      <div class="pay-summary"><div class="summary-row"><span>💚 LINE Pay</span><span>${payCounts.linepay} 人</span></div><div class="summary-row"><span>💰 付現</span><span>${payCounts.cash} 人</span></div></div>
+      <div class="danger-zone">${dangerHtml}</div>`;
+  }
+
+  function renderDeadlineBlock(r) {
+    if (editingDeadline || !r.deadline) {
+      return `<div class="deadline-block">
+        <div class="deadline-label">設定截止收單時間</div>
+        <div class="deadline-form">
+          <input type="datetime-local" id="deadline-input" />
+          <button class="small-btn" onclick="saveDeadline()">確定</button>
+          ${r.deadline ? `<button class="link-btn" onclick="toggleDeadlineForm()">取消</button>` : ''}
+        </div>
+      </div>`;
+    }
+    const rem = formatRemaining();
+    return `<div class="deadline-block">
+      <div class="deadline-label">距離截止</div>
+      <div class="countdown ${rem.urgent ? 'urgent' : ''}" id="countdown-text">${rem.text}</div>
+      <button class="link-btn" onclick="toggleDeadlineForm()">修改時間</button>
+    </div>`;
+  }
+
+  function renderRoundSetup(isEdit) {
+    const itemsHtml = formState.items.map((it, idx) => `
+      <div class="setup-item-row">
+        <input type="text" class="name-field" placeholder="品項名稱，例如：珍珠奶茶" value="${escapeHtml(it.name)}" oninput="updateItemName(${idx},this.value)" />
+        <input type="number" class="price-field" placeholder="價格" min="0" value="${escapeHtml(String(it.price))}" oninput="updateItemPrice(${idx},this.value)" />
+        <button class="remove-row-btn" onclick="removeItemRow(${idx})" aria-label="移除這個品項">✕</button>
+      </div>`).join('');
+    return `<div class="round-setup-card">
+      <label class="field-label" for="shop-name-input">店家名稱</label>
+      <input id="shop-name-input" type="text" placeholder="例如：小確幸下午茶" value="${escapeHtml(formState.shopName)}" oninput="updateShopName(this.value)" style="margin-bottom:18px;" />
+      <label class="field-label" for="organizer-name-input">團主名字</label>
+      <input id="organizer-name-input" type="text" placeholder="例如：小美" value="${escapeHtml(formState.organizerName)}" oninput="updateOrganizerName(this.value)" style="margin-bottom:18px;" />
+      <label class="field-label">菜單品項</label>
+      <div class="custom-hint">每個品項點餐時都會附上「甜度」與「冰量」選單，供大家自訂飲料</div>
+      ${itemsHtml}
+      <button class="add-row-btn" onclick="addItemRow()">+ 新增品項</button>
+      <label class="field-label" for="round-deadline-input">截止收單時間（選填）</label>
+      <input id="round-deadline-input" type="datetime-local" value="${formState.deadline ? toLocalDatetimeValue(formState.deadline) : ''}" style="margin-bottom:18px;max-width:240px;" />
+      <label class="field-label" for="round-pin-input">管理密碼</label>
+      <input id="round-pin-input" type="text" placeholder="之後清空訂單或調整這團要用" value="${escapeHtml(formState.pin)}" oninput="updatePinField(this.value)" style="margin-bottom:6px;max-width:200px;" />
+      <div class="pin-hint">請自己記住這組密碼（僅用於防止誤觸，非正式加密）</div>
+      ${isEdit ? '<div class="warning-text">⚠️ 儲存後會清空『這個團』目前所有人的訂單，請確認大家都還沒開始點餐。</div>' : ''}
+      <div class="form-msg" id="round-form-msg"></div>
+      <div class="setup-actions">
+        <button class="submit-btn" onclick="saveRound()">${isEdit ? '✅ 儲存並重新開團' : '🏮 開團'}</button>
+        <button class="ghost-btn" onclick="cancelRoundForm()">取消</button>
+      </div>
+    </div>`;
+  }
+
+  function render() {
+    if (mode === 'create') { app.innerHTML = renderHeaderMinimal('建立新的下午茶團') + renderRoundSetup(false); return; }
+    if (mode === 'editRound') { app.innerHTML = renderHeaderMinimal('編輯店家／菜單') + renderRoundSetup(true); return; }
+    if (mode === 'detail') {
+      const r = currentRound();
+      if (!r) { mode = 'list'; currentRoundId = null; render(); return; }
+      const list = orders.filter(o => o.roundId === r.id);
+      const total = calcDraftTotal();
+      const closed = isClosed();
+      app.innerHTML = `
+        <button class="link-btn" style="margin-bottom:16px;display:inline-block;" onclick="goToList()">← 返回所有團</button>
+        <header class="board-header">
+          <div class="title-group">
+            <h1><span class="teapot-wrap">🫖<span class="steam" style="animation-delay:0s;"></span><span class="steam" style="left:62%;animation-delay:.8s;"></span></span>茶水間公告板</h1>
+            <div class="shop-name-row">
+              <span class="shop-badge">${escapeHtml(r.shopName)}</span>
+              <span class="organizer-tag">團主：${escapeHtml(r.organizerName || '—')}</span>
+              ${renderLiveTag()}
+              <button class="link-btn" onclick="requestPin('editRound','${r.id}')">編輯店家／菜單</button>
+              <button class="link-btn danger" onclick="requestPin('closeRound','${r.id}')">結束此團</button>
+            </div>
+            <p class="${closed ? 'closed' : ''}">${closed ? '⏰ 已截止收單' : `目前 ${list.length} 人跟單`}</p>
+            ${pinPromptFor && pinPromptFor.roundId === r.id && pinPromptFor.action !== 'clear' ? renderPinPrompt() : ''}
+          </div>
+          ${renderDeadlineBlock(r)}
+        </header>
+        <main class="layout">
+          <section class="menu-panel">
+            ${renderMenu(r)}
+            <div class="cart-section"><h3>你的清單</h3>${renderCart(r)}</div>
+            <div class="order-form">
+              <label for="name-input">你的名字</label>
+              <input id="name-input" type="text" placeholder="例如：小美" value="${escapeHtml(nameVal)}" oninput="handleNameInput(this.value)" />
+              <label>付款方式</label>
+              <div class="payment-toggle">
+                <button type="button" class="pay-option ${paymentVal === 'linepay' ? 'active' : ''}" onclick="setPayment('linepay')">💚 LINE Pay</button>
+                <button type="button" class="pay-option ${paymentVal === 'cash' ? 'active' : ''}" onclick="setPayment('cash')">💰 付現</button>
+              </div>
+              <div class="form-msg" id="form-msg"></div>
+              <button class="submit-btn" onclick="submitOrder()" ${(draftLines.length === 0 || closed) ? 'disabled' : ''}>
+                📌 釘上我的訂單${draftLines.length ? `（${draftLines.length} 項 · $${total}）` : ''}
+              </button>
+            </div>
+          </section>
+          <aside class="board-panel">
+            <div class="notes-wrap">${renderNotes(list)}</div>
+            <div class="summary-card">${renderSummary(r, list)}</div>
+          </aside>
+        </main>`;
+      return;
+    }
+    // list mode
+    app.innerHTML = renderHeaderMinimal(`目前共 ${rounds.length} 個下午茶團 ${rounds.length ? '' : ''}`) + renderRoundsList();
+  }
+
+  function startCountdown() {
+    if (countdownTimer) clearInterval(countdownTimer);
+    countdownTimer = setInterval(() => {
+      if (mode !== 'detail' || editingDeadline) return;
+      const r = currentRound();
+      if (!r || !r.deadline) return;
+      const el = document.getElementById('countdown-text');
+      if (!el) return;
+      const rem = formatRemaining();
+      if (!rem) return;
+      el.textContent = rem.text;
+      el.classList.toggle('urgent', rem.urgent);
+      if (isClosed()) render();
+    }, 1000);
+  }
+
+  function init() {
+    if (typeof firebase === 'undefined') {
+      app.innerHTML = '<div class="fatal-error">⚠️ 無法載入 Firebase 函式庫（外部腳本被擋住了），請檢查網路或瀏覽器外掛設定後重新整理。</div>';
+      return;
+    }
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+    } catch (e) {
+      app.innerHTML = '<div class="fatal-error">⚠️ Firebase 初始化失敗：' + escapeHtml(e && e.message ? e.message : String(e)) + '</div>';
+      return;
+    }
+    db.ref('rounds').on('value', snap => {
+      const val = snap.val() || {};
+      rounds = Object.values(val);
+      render();
+    }, err => {
+      app.innerHTML = '<div class="fatal-error">⚠️ 讀取開團資料失敗：' + escapeHtml(err && err.message ? err.message : String(err)) + '</div>';
+    });
+    db.ref('orders').on('value', snap => {
+      const val = snap.val() || {};
+      orders = Object.values(val);
+      render();
+    });
+    startCountdown();
+  }
+
+  init();
+})();
+</script>
